@@ -1,4 +1,4 @@
-export const VERSION = "0.1.5";
+export const VERSION = "0.1.6";
 export const CLI_NAME = "hopkin";
 
 export const EXIT_CODES = {
@@ -19,7 +19,10 @@ export const DEFAULT_SERVERS: Record<string, { url: string }> = {
   mailchimp: { url: "https://mailchimp.mcp.hopkin.ai" },
   gsc: { url: "https://gsc.mcp.hopkin.ai" },
   ga4: { url: "https://ga4.mcp.hopkin.ai" },
-  chatgpt: { url: "https://chatgpt.mcp.hopkin.ai" }
+  chatgpt: { url: "https://chatgpt.mcp.hopkin.ai" },
+  microsoft: { url: "https://microsoft.mcp.hopkin.ai" },
+  x: { url: "https://x.mcp.hopkin.ai" },
+  organic: { url: "https://organic.mcp.hopkin.ai" },
 };
 
 export const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days

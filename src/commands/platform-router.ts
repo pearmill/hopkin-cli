@@ -241,6 +241,22 @@ export async function routePlatformCommand(
     flagArgs.account = globalOptions.account;
   }
 
+  // --limit is parsed as a global option; buildArgs drops it for tools without a limit
+  if (Number.isFinite(globalOptions.limit)) {
+    flagArgs.limit = globalOptions.limit;
+  }
+
+  // --fields filters output columns, but some tools also take a `fields` array.
+  // A JSON array is meant for the tool; a comma list stays the column filter.
+  let columnFilter = globalOptions.fields;
+  if (
+    columnFilter?.trimStart().startsWith("[") &&
+    tool.inputSchema.properties?.fields?.type === "array"
+  ) {
+    flagArgs.fields = columnFilter;
+    columnFilter = undefined;
+  }
+
   // Load platform config
   const platformConfig =
     (config[platform] as PlatformConfig | undefined) ?? undefined;
@@ -261,7 +277,7 @@ export async function routePlatformCommand(
     format: globalOptions.format as OutputFormat | undefined,
   });
 
-  const fields = globalOptions.fields?.split(",").map((f) => f.trim());
+  const fields = columnFilter?.split(",").map((f) => f.trim());
 
   const executeOpts = {
     platform,

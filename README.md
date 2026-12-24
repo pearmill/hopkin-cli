@@ -41,6 +41,9 @@ hopkin reddit campaigns list --format csv --output campaigns.csv
 | Google Search Console  | `gsc`        |
 | Google Analytics       | `ga4`        |
 | ChatGPT Ads            | `chatgpt`    |
+| Microsoft Ads          | `microsoft`  |
+| X Ads                  | `x`          |
+| Organic Social         | `organic`    |
 
 ## Usage
 
@@ -129,7 +132,7 @@ hopkin completion fish > ~/.config/fish/completions/hopkin.fish
 | `--output <path>` | Write output to a file                   |
 | `--all`           | Fetch all pages of results               |
 | `--limit <n>`     | Max results per page                     |
-| `--fields <list>` | Comma-separated fields to include        |
+| `--fields <list>` | Comma-separated fields to include. A JSON array is passed to tools that take a `fields` parameter |
 | `--account <id>`  | Override account ID                      |
 | `--api-key <key>` | Override API key                         |
 | `--debug`         | Enable debug logging                     |

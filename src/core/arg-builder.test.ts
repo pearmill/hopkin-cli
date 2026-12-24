@@ -63,6 +63,19 @@ describe("buildArgs", () => {
     expect(result.customer_id).toBe("123456");
   });
 
+  it("maps --account to a parameter named account", () => {
+    const schema: JSONSchema = {
+      type: "object",
+      properties: { account: { type: "string" }, network: { type: "string" } },
+      required: ["account"],
+    };
+
+    expect(buildArgs({ account: "@nike", network: "tiktok" }, schema)).toEqual({
+      account: "@nike",
+      network: "tiktok",
+    });
+  });
+
   it("throws error for missing required args", () => {
     const schema: JSONSchema = {
       type: "object",

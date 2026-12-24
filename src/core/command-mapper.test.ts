@@ -144,6 +144,11 @@ describe("command-mapper", () => {
       expect(detectToolPrefix("mailchimp", tools)).toBe("mailchimp_");
     });
 
+    it("resolves organic alias to organic_social_", () => {
+      const tools = [{ name: "organic_social_list_posts", description: "", inputSchema: { type: "object" } }];
+      expect(detectToolPrefix("organic", tools)).toBe("organic_social_");
+    });
+
     it("resolves gsc alias to google_search_console_", () => {
       const tools = [{ name: "google_search_console_check_auth_status", description: "", inputSchema: { type: "object" as const } }];
       expect(detectToolPrefix("gsc", tools)).toBe("google_search_console_");

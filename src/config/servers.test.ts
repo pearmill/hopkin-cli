@@ -73,14 +73,14 @@ describe("config/servers", () => {
   describe("getPlatforms", () => {
     it("returns all platforms sorted", () => {
       const platforms = getPlatforms();
-      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "reddit", "tiktok"]);
+      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "microsoft", "organic", "reddit", "tiktok", "x"]);
     });
 
     it("includes custom platforms sorted with defaults", () => {
       const platforms = getPlatforms({
         snapchat: { url: "https://mcp.hopkin.ai/snapchat" },
       });
-      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "reddit", "snapchat", "tiktok"]);
+      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "microsoft", "organic", "reddit", "snapchat", "tiktok", "x"]);
     });
   });
 });

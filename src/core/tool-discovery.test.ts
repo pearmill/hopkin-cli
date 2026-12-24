@@ -150,6 +150,9 @@ describe("tool-discovery", () => {
       mockToolsList("gsc", overrides.gsc ?? []);
       mockToolsList("ga4", overrides.ga4 ?? []);
       mockToolsList("chatgpt", overrides.chatgpt ?? []);
+      mockToolsList("microsoft", overrides.microsoft ?? []);
+      mockToolsList("x", overrides.x ?? []);
+      mockToolsList("organic", overrides.organic ?? []);
     }
 
     it("fetches from all servers when no cache exists", async () => {
@@ -175,6 +178,9 @@ describe("tool-discovery", () => {
         gsc: { tools: [], serverUrl: "https://gsc.mcp.hopkin.ai" },
         ga4: { tools: [], serverUrl: "https://ga4.mcp.hopkin.ai" },
         chatgpt: { tools: [], serverUrl: "https://chatgpt.mcp.hopkin.ai" },
+        microsoft: { tools: [], serverUrl: "https://microsoft.mcp.hopkin.ai" },
+        x: { tools: [], serverUrl: "https://x.mcp.hopkin.ai" },
+        organic: { tools: [], serverUrl: "https://organic.mcp.hopkin.ai" },
       });
       writeToolsCache(cache, tmpDir);
 
