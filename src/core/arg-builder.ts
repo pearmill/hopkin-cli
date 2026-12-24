@@ -6,7 +6,7 @@ const CONFIG_TO_SCHEMA: Record<string, string> = {
 };
 
 /** Account flag alias: --account maps to these schema fields. */
-const ACCOUNT_FIELDS = ["account_id", "customer_id"];
+const ACCOUNT_FIELDS = ["account", "account_id", "customer_id"];
 
 /**
  * Convert parsed CLI flags back into MCP tool call arguments.

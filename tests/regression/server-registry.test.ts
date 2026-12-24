@@ -55,8 +55,12 @@ describe("Server registry", () => {
       expect(DEFAULT_SERVERS.chatgpt.url).toBe("https://chatgpt.mcp.hopkin.ai");
     });
 
-    it("exactly 9 default servers exist", () => {
-      expect(Object.keys(DEFAULT_SERVERS)).toHaveLength(9);
+    it.each(["microsoft", "x", "organic"])("%s is present in defaults", (platform) => {
+      expect(DEFAULT_SERVERS[platform]).toEqual({ url: `https://${platform}.mcp.hopkin.ai` });
+    });
+
+    it("exactly 12 default servers exist", () => {
+      expect(Object.keys(DEFAULT_SERVERS)).toHaveLength(12);
     });
   });
 
@@ -102,8 +106,8 @@ describe("Server registry", () => {
       };
       const servers = getServers(configServers);
 
-      // All 9 defaults (tiktok is already a default now)
-      expect(Object.keys(servers)).toHaveLength(9);
+      // All 12 defaults (tiktok is already a default now)
+      expect(Object.keys(servers)).toHaveLength(12);
       expect(servers.meta).toBeDefined();
       expect(servers.google).toBeDefined();
       expect(servers.linkedin).toBeDefined();
@@ -156,7 +160,7 @@ describe("Server registry", () => {
   describe("getPlatforms", () => {
     it("returns all default platforms sorted", () => {
       const platforms = getPlatforms();
-      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "reddit", "tiktok"]);
+      expect(platforms).toEqual(["chatgpt", "ga4", "google", "gsc", "linkedin", "mailchimp", "meta", "microsoft", "organic", "reddit", "tiktok", "x"]);
     });
 
     it("includes custom platforms from config", () => {

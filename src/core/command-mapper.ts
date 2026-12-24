@@ -6,6 +6,7 @@ import type { ParsedCommand, MCPTool } from "../types.js";
  */
 const PLATFORM_TOOL_ALIASES: Record<string, string> = {
   gsc: "google_search_console",
+  organic: "organic_social",
 };
 
 /**
